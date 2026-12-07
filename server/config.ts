@@ -3,6 +3,7 @@ import { z } from "zod";
 const envSchema = z.object({
   NODE_ENV: z.enum(["development", "test", "production"]),
   PORT: z.coerce.number().int().positive(),
+    MONGODB_URI: z.string().startsWith("mongodb"),
 });
 
 const result = envSchema.safeParse(process.env);
