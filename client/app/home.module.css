@@ -1,0 +1,8 @@
+.mainDev{
+    width: 100vw;
+    height: 100vh;
+}
+.mainDev h1{
+    font-family: var(--font-bebas);
+    font-size: 34px;
+}
