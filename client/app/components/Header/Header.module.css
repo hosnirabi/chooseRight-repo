@@ -1,0 +1,31 @@
+/* phone */
+@media (min-width: 0px) {
+  .mainDiv {
+    width: 90vw;
+    height: 16vh;
+  }
+  .mainDiv h1 {
+    font-family: var(--font-bebas);
+    font-size: 34px;
+  }
+  .mainDiv .smallBox {
+    height: 60%;
+    width: 17.5vw;
+    border: 2px solid #000000;
+    border-radius: 12px;
+  }
+}
+
+/* taplet */
+@media (min-width: 768px) {
+  .mainDiv .smallBox {
+    width: 12.5vw;
+  }
+}
+
+/* lapetop */
+@media (min-width: 1024px) {
+  .mainDiv .smallBox {
+    width: 7.5vw;
+  }
+}

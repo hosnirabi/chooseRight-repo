@@ -1,8 +1,45 @@
-.mainDev{
+/* phone */
+@media (min-width: 0px) {
+  body {
+    overflow-x: hidden;
+  }
+  .mainDiv {
     width: 100vw;
-    height: 100vh;
+    height: auto;
+  }
+  .mainDiv .promoContainer {
+    height: auto;
+    width: 100vw;
+  }
+  .mainDiv .promoContainer .heroContainer {
+    height: 57.5vh;
+    width: 100%;
+  }
+  .mainDiv .promoContainer .heroContainer .imageContainer {
+    height: 100%;
+    width: 100%;
+  }
+  .mainDiv .promoContainer .heroContainer .imageContainer img {
+    height: 100%;
+    width: 100%;
+  }
+  .mainDiv .promoContainer .buttonsContainer {
+    height: 57.5vh;
+    width: 100%;
+    background-color: cadetblue;
+  }
 }
-.mainDev h1{
-    font-family: var(--font-bebas);
-    font-size: 34px;
+
+/* taplet */
+@media (min-width: 768px) {
+  .mainDiv .promoContainer .heroContainer {
+    height: 67.5vh;
+  }
+}
+
+/* lapetop */
+@media (min-width: 1024px) {
+  .mainDiv .promoContainer .heroContainer {
+    height: 77.5vh;
+  }
 }
