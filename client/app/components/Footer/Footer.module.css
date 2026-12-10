@@ -1,0 +1,35 @@
+/* phone */
+@media (min-width: 0px) {
+  .mainDiv {
+    width: 100vw;
+    height: 16vh;
+    background-color: rgb(11, 11, 12);
+  }
+  .mainDiv p {
+    color: rgb(169, 172, 180);
+    font-family: var(--font-bebas);
+  }
+  .mainDiv h2 {
+    color: rgb(169, 172, 180);
+  }
+}
+
+/* taplet */
+@media (min-width: 768px) {
+  .mainDiv p {
+    font-size: 18px;
+  }
+  .mainDiv h2 {
+    font-size: 18px;
+  }
+}
+
+/* lapetop */
+@media (min-width: 1024px) {
+  .mainDiv p {
+    font-size: 24px;
+  }
+  .mainDiv h2 {
+    font-size: 24px;
+  }
+}

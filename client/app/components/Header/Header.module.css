@@ -10,7 +10,7 @@
   }
   .mainDiv .smallBox {
     height: 60%;
-    width: 17.5vw;
+    width: 18.5vw;
     border: 2px solid #000000;
     border-radius: 12px;
   }
@@ -19,13 +19,13 @@
 /* taplet */
 @media (min-width: 768px) {
   .mainDiv .smallBox {
-    width: 12.5vw;
+    width: 9vw;
   }
 }
 
 /* lapetop */
 @media (min-width: 1024px) {
   .mainDiv .smallBox {
-    width: 7.5vw;
+    width: 5.25vw;
   }
 }

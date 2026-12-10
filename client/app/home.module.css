@@ -24,9 +24,74 @@
     width: 100%;
   }
   .mainDiv .promoContainer .buttonsContainer {
+    height: 52.5vh;
+    width: 100%;
+    position: relative;
+  }
+  .mainDiv .promoContainer .buttonsContainer img {
+    height: 100%;
+    width: 100%;
+    position: absolute;
+  }
+  .mainDiv .promoContainer .buttonsContainer .leftButton {
+    height: 100%;
+    width: 50%;
+    z-index: 1;
+    position: relative;
+  }
+  .mainDiv .promoContainer .buttonsContainer .rightButton {
+    height: 100%;
+    width: 50%;
+    z-index: 1;
+    position: relative;
+  }
+  .mainDiv .promoContainer .buttonsContainer a {
+    height: 40%;
+    width: 70%;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 24px;
+    border: 2px solid #000000;
+  }
+  .mainDiv .promoContainer .buttonsContainer a h1 {
+    font-size: 20px;
+  }
+  .mainDiv .promoContainer .buttonsContainer a:hover {
+    background-color: lightgray;
+  }
+  .mainDiv .promoContainer .howItWorkContainer {
     height: 57.5vh;
     width: 100%;
-    background-color: cadetblue;
+    position: relative;
+  }
+  .mainDiv .promoContainer .howItWorkContainer img {
+    height: 100%;
+    width: 100%;
+    position: absolute;
+  }
+
+  .mainDiv .promoContainer .howItWorkContainer .leftSide {
+    height: 40%;
+    width: 100%;
+    z-index: 1;
+    position: relative;
+  }
+  .mainDiv .promoContainer .howItWorkContainer .rightSide {
+    height: 40%;
+    width: 100%;
+    z-index: 1;
+    position: relative;
+  }
+  .mainDiv .promoContainer .howItWorkContainer h1 {
+    font-size: 34px;
+  }
+
+  .mainDiv .promoContainer .newestQuizzesContainer{
+    width: 100vw;
+    height: 60vh;
+    background-color: darkblue;
   }
 }
 
@@ -35,11 +100,60 @@
   .mainDiv .promoContainer .heroContainer {
     height: 67.5vh;
   }
+  .mainDiv .promoContainer .buttonsContainer {
+    height: 60vh;
+  }
+  .mainDiv .promoContainer .buttonsContainer a h1 {
+    font-size: 24px;
+  }
+  .mainDiv .promoContainer .buttonsContainer a {
+    height: 40%;
+    width: 47.5%;
+  }
+  .mainDiv .promoContainer .howItWorkContainer {
+    height: 60vh;
+  }
+
+  .mainDiv .promoContainer .howItWorkContainer .leftSide {
+    height: 80%;
+    width: 50%;
+  }
+  .mainDiv .promoContainer .howItWorkContainer .rightSide {
+    height: 80%;
+    width: 50%;
+  }
+
+  .mainDiv .promoContainer .howItWorkContainer h1 {
+    font-size: 38px;
+  }
+  .mainDiv .promoContainer .howItWorkContainer p {
+    font-size: 22px;
+  }
 }
 
 /* lapetop */
 @media (min-width: 1024px) {
   .mainDiv .promoContainer .heroContainer {
     height: 77.5vh;
+  }
+  .mainDiv .promoContainer .buttonsContainer {
+    height: 80vh;
+  }
+  .mainDiv .promoContainer .buttonsContainer a h1 {
+    font-size: 30px;
+  }
+  .mainDiv .promoContainer .buttonsContainer a {
+    height: 40%;
+    width: 36.5%;
+  }
+  .mainDiv .promoContainer .howItWorkContainer {
+    height: 80vh;
+  }
+
+  .mainDiv .promoContainer .howItWorkContainer h1 {
+    font-size: 42px;
+  }
+  .mainDiv .promoContainer .howItWorkContainer p {
+    font-size: 27px;
   }
 }
