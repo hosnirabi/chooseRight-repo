@@ -7,7 +7,9 @@ export default function Footer() {
   return (
     <div className={`flex flex-row items-center justify-evenly ${style.mainDiv}`}>
         <Link href="">
-        <h2>מַגָע</h2>
+        <h2>
+          מגע
+        </h2>
         </Link>
         <p>CHOOSE RIGHT ©</p>
     </div>

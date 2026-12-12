@@ -27,7 +27,7 @@ export default function Home() {
           <div
             className={`flex flex-row items-center justify-center ${style.rightButton}`}
           >
-            <Link href="">
+            <Link href="/register">
               <h1>הצטרפות באמצעות קוד</h1>
             </Link>
           </div>
@@ -35,7 +35,7 @@ export default function Home() {
           <div
             className={`flex flex-row items-center justify-center ${style.leftButton}`}
           >
-            <Link href="">
+            <Link href="/register">
               <h1>צור חידון</h1>
             </Link>
           </div>
@@ -63,7 +63,7 @@ export default function Home() {
               הזן את הקוד או בחר חידון
             </p>
             <p>
-              לְשַׂחֵק!
+              לשחק!
             </p>
           </div>
 
