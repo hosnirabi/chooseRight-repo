@@ -90,3 +90,34 @@ export async function login(req: Request, res: Response) {
     },
   });
 }
+
+export async function me(req: Request, res: Response) {
+  const user = await UserModel.findById(req.user!.id);
+
+  if(!user){
+      return res.status(404).json({
+        error: "המשתמש לא נמצא",
+      });
+  }
+  
+    return res.status(200).json({
+    user: {
+      id: user._id,
+      fullName: user.fullName,
+      email: user.email,
+      role: user.role,
+    },
+  });
+}
+
+export async function logout(req: Request, res: Response) {
+  res.clearCookie("token",{
+    httpOnly: true,
+    secure: config.NODE_ENV === "production",
+    sameSite: "lax",
+  });
+
+  return res.status(200).json({
+    message: "התנתקת בהצלחה" 
+  });
+}
