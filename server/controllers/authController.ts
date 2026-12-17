@@ -3,6 +3,8 @@ import { UserModel } from "../models/User.ts";
 import type { Request, Response } from "express";
 import z from "zod";
 import bcrypt from "bcrypt";
+import { config } from "../config.ts";
+import jwt from "jsonwebtoken";
 
 export async function register(req: Request, res: Response) {
   const input = registerSchema.safeParse(req.body);
@@ -40,6 +42,7 @@ export async function register(req: Request, res: Response) {
 
 export async function login(req: Request, res: Response) {
   const input = loginSchema.safeParse(req.body);
+  const JWT_SECRET = config.JWT_SECRET;
 
   if (!input.success) {
     return res.status(400).json({
@@ -66,6 +69,17 @@ export async function login(req: Request, res: Response) {
       error: "אימייל או סיסמה שגויים",
     });
   }
+
+  const token = jwt.sign({ id: user._id, role: user.role }, JWT_SECRET, {
+    expiresIn: "14d",
+  });
+
+  res.cookie("token", token, {
+    httpOnly: true,
+    secure: config.NODE_ENV === "production",
+    sameSite: "lax",
+    maxAge: 14 * 24 * 60 * 60 * 1000,
+  });
 
   return res.status(200).json({
     user: {
