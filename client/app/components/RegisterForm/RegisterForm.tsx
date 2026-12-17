@@ -17,7 +17,7 @@ export const registerSchema = z
       .trim()
       .toLowerCase()
       .pipe(z.email("יש להזין אימייל תקין")),
-    password: z.string().min(8, "הסיסמה חייבת להכיל לפחות 8 תווים"),
+    password: z.string().min(8, "הסיסמה חייבת להכיל לפחות 8 תווים ולכל היותר 72 תווים").max(72, "הסיסמה חייבת להכיל לפחות 8 תווים ולכל היותר 72 תווים"),
     confirmPassword: z.string(),
     role: roleSchema,
   })
