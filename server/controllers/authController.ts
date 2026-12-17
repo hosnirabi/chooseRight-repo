@@ -1,4 +1,4 @@
-import { registerSchema } from "../schemas/auth.schema.ts";
+import { loginSchema, registerSchema } from "../schemas/auth.schema.ts";
 import { UserModel } from "../models/User.ts";
 import type { Request, Response } from "express";
 import z from "zod";
@@ -28,5 +28,51 @@ export async function register(req: Request, res: Response) {
     role: input.data.role,
   });
 
-  return res.status(201).json({ user: { id: user._id, fullName: user.fullName, email: user.email, role: user.role } });
+  return res.status(201).json({
+    user: {
+      id: user._id,
+      fullName: user.fullName,
+      email: user.email,
+      role: user.role,
+    },
+  });
+}
+
+export async function login(req: Request, res: Response) {
+  const input = loginSchema.safeParse(req.body);
+
+  if (!input.success) {
+    return res.status(400).json({
+      error: z.prettifyError(input.error),
+    });
+  }
+
+  let user: any = await UserModel.findOne({ email: input.data.email }).select(
+    "+passwordHash",
+  );
+
+  if (user) {
+    if (
+      (await bcrypt.compare(input.data.password, user.passwordHash)) === false
+    ) {
+      return res.status(401).json({
+        error: "אימייל או סיסמה שגויים",
+      });
+    }
+  }
+
+  if (!user) {
+    return res.status(401).json({
+      error: "אימייל או סיסמה שגויים",
+    });
+  }
+
+  return res.status(200).json({
+    user: {
+      id: user._id,
+      fullName: user.fullName,
+      email: user.email,
+      role: user.role,
+    },
+  });
 }
