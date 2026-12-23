@@ -8,7 +8,10 @@ import {
 import { QuizModel } from "../models/Quiz.ts";
 import { generateJoinCode } from "../utils/generateJoinCode.ts";
 import mongoose from "mongoose";
+import { QuestionModel } from "../models/Question.ts";
+import { AttemptModel } from "../models/Attempt.ts";
 
+//used to create a quiz
 export async function createQuiz(req: Request, res: Response) {
   const input = createQuizSchema.safeParse(req.body);
 
@@ -92,7 +95,7 @@ export async function getQuiz(req: Request, res: Response) {
   });
 }
 
-//update the quiz with this id it can only be updated by its owner
+//update the quiz with the same id it get with the request it can only be updated by its owner
 export async function updateQuiz(req: Request, res: Response) {
   const id = req.params.id;
   if (!mongoose.isValidObjectId(id)) {
@@ -129,4 +132,35 @@ export async function updateQuiz(req: Request, res: Response) {
   return res.status(200).json({
     quiz,
   });
+}
+
+//delete the quiz with the same id it get with the request it can only be deleted by its owner
+export async function deleteQuiz(req: Request, res: Response) {
+  const id = req.params.id;
+  if (!mongoose.isValidObjectId(id)) {
+    return res.status(404).json({
+      error: "החידון לא נמצא",
+    });
+  }
+
+  const quiz = await QuizModel.findById(id);
+
+  if (!quiz) {
+    return res.status(404).json({
+      error: "החידון לא נמצא",
+    });
+  }
+
+  if (quiz.teacher.toString() !== req.user!.id) {
+    return res.status(403).json({
+      error: "אין לך הרשאה למחוק חידון זה",
+    });
+  }
+
+  await AttemptModel.deleteMany({ quiz: quiz._id });
+  await QuestionModel.deleteMany({ quiz: quiz._id });
+
+  await quiz.deleteOne();
+
+  return res.status(200).json({ message: "החידון נמחק" });
 }

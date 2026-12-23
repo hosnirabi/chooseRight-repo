@@ -1,6 +1,7 @@
 import { Router } from "express";
 import {
   createQuiz,
+  deleteQuiz,
   getQuiz,
   listQuizzes,
   updateQuiz,
@@ -17,3 +18,5 @@ quizRouter.get("/", listQuizzes);
 quizRouter.get("/:id", getQuiz);
 
 quizRouter.patch("/:id", requireAuth, requireRole("teacher"), updateQuiz);
+
+quizRouter.delete("/:id", requireAuth, requireRole("teacher"), deleteQuiz);
