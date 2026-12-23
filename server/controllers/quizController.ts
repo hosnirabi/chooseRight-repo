@@ -1,8 +1,12 @@
 import type { Request, Response } from "express";
 import z from "zod";
-import { createQuizSchema, listQuizzesQuerySchema } from "../schemas/quiz.schema.ts";
+import {
+  createQuizSchema,
+  listQuizzesQuerySchema,
+} from "../schemas/quiz.schema.ts";
 import { QuizModel } from "../models/Quiz.ts";
 import { generateJoinCode } from "../utils/generateJoinCode.ts";
+import mongoose from "mongoose";
 
 export async function createQuiz(req: Request, res: Response) {
   const input = createQuizSchema.safeParse(req.body);
@@ -36,21 +40,52 @@ export async function listQuizzes(req: Request, res: Response) {
     });
   }
 
-  let filter: Record<string, unknown> = { published: true }
+  let filter: Record<string, unknown> = { published: true };
 
-  if(input.data.q){
-    filter.$text = { $search: input.data.q }
+  if (input.data.q) {
+    filter.$text = { $search: input.data.q };
   }
 
   if (input.data.topic) {
-    filter.topic = input.data.topic
+    filter.topic = input.data.topic;
   }
 
   const total = await QuizModel.countDocuments(filter);
 
-  const quizzes = await QuizModel.find(filter).sort({ createdAt: -1 }).skip((input.data.page - 1) * input.data.limit).limit(input.data.limit)
+  const quizzes = await QuizModel.find(filter)
+    .sort({ createdAt: -1 })
+    .skip((input.data.page - 1) * input.data.limit)
+    .limit(input.data.limit)
+    .select("-joinCode");
 
-  return res.status(200).json(
-    {quizzes , page: input.data.page , limit: input.data.limit , total , totalPages: Math.ceil(total / input.data.limit)}
-  );
+  return res.status(200).json({
+    quizzes,
+    page: input.data.page,
+    limit: input.data.limit,
+    total,
+    totalPages: Math.ceil(total / input.data.limit),
+  });
+}
+
+export async function getQuiz(req: Request, res: Response) {
+  const id = req.params.id;
+  if (!mongoose.isValidObjectId(id)) {
+    return res.status(404).json({
+      error: "החידון לא נמצא",
+    });
+  }
+
+  const quiz = await QuizModel.findById(id)
+    .select("-joinCode")
+    .populate("teacher", "fullName");
+
+  if (!quiz) {
+    return res.status(404).json({
+      error: "החידון לא נמצא",
+    });
+  }
+
+  return res.status(200).json({
+    quiz,
+  });
 }
