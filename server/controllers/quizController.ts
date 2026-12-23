@@ -3,6 +3,7 @@ import z from "zod";
 import {
   createQuizSchema,
   listQuizzesQuerySchema,
+  updateQuizSchema,
 } from "../schemas/quiz.schema.ts";
 import { QuizModel } from "../models/Quiz.ts";
 import { generateJoinCode } from "../utils/generateJoinCode.ts";
@@ -67,6 +68,7 @@ export async function listQuizzes(req: Request, res: Response) {
   });
 }
 
+//find teacher and quiz by the quiz id
 export async function getQuiz(req: Request, res: Response) {
   const id = req.params.id;
   if (!mongoose.isValidObjectId(id)) {
@@ -84,6 +86,45 @@ export async function getQuiz(req: Request, res: Response) {
       error: "החידון לא נמצא",
     });
   }
+
+  return res.status(200).json({
+    quiz,
+  });
+}
+
+//update the quiz with this id it can only be updated by its owner
+export async function updateQuiz(req: Request, res: Response) {
+  const id = req.params.id;
+  if (!mongoose.isValidObjectId(id)) {
+    return res.status(404).json({
+      error: "החידון לא נמצא",
+    });
+  }
+
+  const quiz = await QuizModel.findById(id);
+
+  if (!quiz) {
+    return res.status(404).json({
+      error: "החידון לא נמצא",
+    });
+  }
+
+  if (quiz.teacher.toString() !== req.user!.id) {
+    return res.status(403).json({
+      error: "אין לך הרשאה לערוך חידון זה",
+    });
+  }
+
+  const input = updateQuizSchema.safeParse(req.body);
+
+  if (!input.success) {
+    return res.status(400).json({
+      error: z.prettifyError(input.error),
+    });
+  }
+
+  quiz.set(input.data);
+  await quiz.save();
 
   return res.status(200).json({
     quiz,
