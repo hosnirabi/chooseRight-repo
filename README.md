@@ -43,13 +43,19 @@
 | GET | /api/quizzes/:id | כולם |
 | PATCH | /api/quizzes/:id | מורה (הבעלים של החידון) |
 | DELETE | /api/quizzes/:id | מורה (הבעלים של החידון) |
+| POST | /api/quizzes/:id/questions | מורה (הבעלים של החידון) |
+| GET | /api/quizzes/:id/questions | מורה (הבעלים של החידון) |
+| PATCH | /api/questions/:id | מורה (הבעלים של החידון) |
+| DELETE | /api/questions/:id | מורה (הבעלים של החידון) |
 
-כרגע יש לי API לחידונים ו-API להתחברות, ולכולם יש routes, controllers וטסטים. יש לי גם שני middlewares, requireAuth.ts ו-requireRole.ts:
+כרגע יש לי API להתחברות, לחידונים ולשאלות, ולכולם יש routes ו-controllers. יש לי גם שני middlewares, requireAuth.ts ו-requireRole.ts:
 
 - **requireAuth.ts:** בודק אם המשתמש ששולח בקשת GET, POST וכו' הוא משתמש מחובר, כך שמישהו בלי חשבון לא יכול לבצע את הבקשה.
 - **requireRole.ts:** יש בו פונקציה שמקבלת תפקיד, למשל "student". זה התפקיד שנדרש כדי לבצע את הבקשה. אם למשתמש ששולח את הבקשה יש את אותו תפקיד, הוא יכול לבצע אותה. אחרת הוא לא יכול.
 
 לדוגמה, כדי לערוך חידון צריך להיות מחובר כמורה, וכדי להתנתק צריך להיות מחובר.
+
+אחרי שתלמיד שיחק בחידון, אי אפשר להוסיף, לערוך או למחוק את השאלות שלו, כדי שכל הציונים יישארו הוגנים.
 
 ## עמודים
 
@@ -75,12 +81,11 @@
 
 MongoDB צריך לרוץ.
 
-להרצת השרת:
+להרצת השרת (קודם העתיקו את `.env.example` ל-`.env`):
 
 ```
 cd server
 npm install
-הגדירו את ה-.env כמו שמוסבר ב-.env.example
 npm run dev
 ```
 
