@@ -164,3 +164,46 @@ export async function deleteQuiz(req: Request, res: Response) {
 
   return res.status(200).json({ message: "החידון נמחק" });
 }
+
+// publishes a quiz so students can see and play it. only the owner, and only if it has questions
+export async function publishQuiz(req: Request, res: Response) {
+  const id = req.params.id;
+  if (!mongoose.isValidObjectId(id)) {
+    return res.status(404).json({
+      error: "החידון לא נמצא",
+    });
+  }
+
+  const quiz = await QuizModel.findById(id);
+
+  if (!quiz) {
+    return res.status(404).json({
+      error: "החידון לא נמצא",
+    });
+  }
+
+  if (quiz.teacher.toString() !== req.user!.id) {
+    return res.status(403).json({
+      error: "אין לך הרשאה לפרסם חידון זה",
+    });
+  }
+
+  if (!(await QuestionModel.exists({ quiz: quiz._id }))) {
+    return res.status(400).json({
+      error: "לא ניתן לפרסם חידון בלי שאלות",
+    });
+  }
+
+  quiz.published = true
+
+  await quiz.save()
+
+  return res.status(200).json({ quiz });
+}
+
+// returns all the logged-in teacher's quizzes, published or not, with their join codes
+export async function listMyQuizzes(req: Request, res: Response){
+  const quizzes = await QuizModel.find({ teacher: req.user!.id }).sort({ createdAt: -1 })
+  return res.status(200).json({ quizzes });
+}
+
